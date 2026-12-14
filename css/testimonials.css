@@ -1,0 +1,100 @@
+/* =====================================================
+   TESTIMONIALS  (css/testimonials.css)
+   -----------------------------------------------------
+   Rotating spotlight quote + Upwork verification panel.
+   ===================================================== */
+
+/* ---------- TESTIMONIALS · LOOK ---------- */
+.testimonials-layout{display:grid;grid-template-columns:1.25fr .75fr;gap:22px;align-items:stretch;}
+/* --- left: rotating spotlight --- */
+.testimonial-spotlight{
+  position:relative;overflow:hidden;
+  background:var(--surface);border:1px solid var(--line);border-radius:18px;
+  padding:42px 40px 30px;display:flex;flex-direction:column;
+}
+.testimonial-quote-mark{
+  position:absolute;top:-74px;left:10px;line-height:1;user-select:none;pointer-events:none;
+  font-family:'Space Grotesk',sans-serif;font-size:230px;font-weight:700;
+  color:transparent;-webkit-text-stroke:1px var(--line);
+}
+.testimonial-slides{position:relative;flex:1;min-height:230px;}
+.testimonial-slide{
+  position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;
+  pointer-events:none;
+}
+.testimonial-slide.is-active{pointer-events:auto;}
+.rating-stars{display:flex;gap:3px;margin-bottom:16px;}
+.rating-stars svg{width:14px;height:14px;fill:var(--cyan);}
+.testimonial-quote{
+  font-family:'Space Grotesk',sans-serif;font-weight:500;
+  font-size:clamp(18px,1.8vw,23px);line-height:1.5;letter-spacing:-.01em;color:var(--text);
+}
+.testimonial-quote .testimonial-highlight{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:600;}
+.testimonial-author{display:flex;align-items:center;gap:13px;margin-top:24px;}
+.testimonial-avatar{
+  width:42px;height:42px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--violet),var(--cyan));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:500;color:#0A0C10;
+}
+.testimonial-name{font-size:14.5px;font-weight:600;}
+.testimonial-location{font-size:12.5px;color:var(--muted);margin-top:2px;}
+.testimonial-verified{
+  margin-left:auto;padding:5px 11px;border-radius:999px;border:1px solid var(--line);
+  font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.05em;color:var(--muted);
+  display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+}
+.testimonial-verified i{font-style:normal;color:#3ddc5f;}
+.testimonial-nav{display:flex;gap:16px;margin-top:26px;}
+.testimonial-dot{background:none;border:none;cursor:pointer;padding:6px 0;text-align:left;}
+.testimonial-dot span{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted-2);}
+.testimonial-dot.is-active span{color:var(--cyan);}
+.testimonial-dot i{display:block;width:30px;height:2px;background:var(--line);margin-top:7px;position:relative;overflow:hidden;border-radius:2px;}
+.testimonial-dot i::after{
+  content:'';position:absolute;inset:0;background:var(--grad);
+}
+/* --- right: verification panel --- */
+.testimonial-proof{
+  border:1px solid var(--line);border-radius:18px;padding:30px 28px;
+  background:radial-gradient(circle at 80% 0%, rgba(124,108,240,.12), transparent 60%), var(--surface);
+  display:flex;flex-direction:column;
+}
+.proof-header{
+  display:flex;align-items:center;gap:9px;
+  font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--muted);
+}
+.proof-score{display:flex;align-items:baseline;gap:14px;margin:20px 0 4px;}
+.proof-score-value{
+  font-family:'Space Grotesk',sans-serif;font-size:58px;font-weight:700;line-height:1;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.proof-score .rating-stars{margin:0;}
+.proof-note{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--muted-2);}
+.proof-rows{margin-top:22px;border-top:1px solid var(--line);}
+.proof-row{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:13px 0;border-bottom:1px solid var(--line);
+  font-size:13.5px;color:var(--muted);
+}
+.proof-row b{font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:500;color:var(--text);}
+.proof-row:last-child{border-bottom:none;}
+
+/* ---------- TESTIMONIALS · RESPONSIVE ---------- */
+@media (max-width:900px){
+  .testimonials-layout{grid-template-columns:1fr;}
+  .testimonial-spotlight{padding:32px 24px 24px;}
+  .testimonial-slides{min-height:300px;}
+  .testimonial-verified{display:none;}
+}
+
+/* ---------- TESTIMONIALS · MOTION ---------- */
+.testimonial-slide{
+  opacity:0;transform:translateY(16px);
+  transition:opacity .55s ease, transform .6s cubic-bezier(.2,.8,.2,1);
+}
+.testimonial-slide.is-active{opacity:1;transform:none;}
+.testimonial-dot span{transition:color .3s;}
+.testimonial-dot i::after{transform:scaleX(0);transform-origin:left;}
+.testimonial-dot.is-active i::after{animation:tdFill 7s linear forwards;}
+@keyframes tdFill{to{transform:scaleX(1);}}

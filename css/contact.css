@@ -1,0 +1,122 @@
+/* =====================================================
+   CTA / CONTACT  (css/contact.css)
+   -----------------------------------------------------
+   Contact card, CTA button family, availability pill, ambient motion.
+   ===================================================== */
+
+/* ---------- CTA / CONTACT · LOOK ---------- */
+/* mega CTA: rocket boosts up INSIDE the clipped gradient button */
+.btn-mega-rocket{
+  position:absolute;right:16px;bottom:3px;width:15px;height:23px;pointer-events:none;
+}
+.contact{padding-bottom:0;}
+.contact-card{
+  border:1px solid var(--line);border-radius:24px;padding:80px 48px;text-align:center;
+  background:radial-gradient(circle at 50% 0%, rgba(124,108,240,.14), transparent 60%);
+  position:relative;overflow:hidden;
+}
+.contact-card h2{font-size:clamp(32px,6vw,64px);}
+.contact-card p{color:var(--muted);margin-top:18px;max-width:460px;margin-left:auto;margin-right:auto;}
+.contact-actions{margin-top:34px;display:flex;gap:14px;justify-content:center;align-items:stretch;flex-wrap:wrap;}
+/* equal-height CTA family: all three buttons share one 56px height
+   (the mega's inner button is 52px + its 2px gradient wrapper = 56) */
+.contact-actions .btn{
+  min-height:56px;padding:0 26px;font-size:13px;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.contact-actions .btn-mega-frame .btn--mega{min-height:52px;padding:0 30px;font-size:13.5px;}
+.contact-actions .btn--mega:hover{padding-right:50px;}
+/* unique #2 — email chip: gradient hairline border (step-badge language) */
+.btn--gradient-border{
+  border:1px solid transparent;
+  background:linear-gradient(#12151B,#12151B) padding-box,
+             linear-gradient(135deg,var(--violet),var(--cyan)) border-box;
+}
+.btn--gradient-border:hover{
+  background:linear-gradient(#181C24,#181C24) padding-box,
+             linear-gradient(135deg,var(--violet),var(--cyan)) border-box;
+}
+/* unique #3 — WhatsApp: soft WhatsApp-green pill with the logo inline */
+.btn--whatsapp{
+  gap:10px;color:var(--text);font-family:'JetBrains Mono',monospace;
+  border:1px solid rgba(37,211,102,.38);
+  background:linear-gradient(135deg, rgba(37,211,102,.12), rgba(37,211,102,.03)), #12151B;
+}
+.btn--whatsapp:hover{
+  border-color:#25D366;
+  background:linear-gradient(135deg, rgba(37,211,102,.2), rgba(37,211,102,.06)), #12151B;
+  box-shadow:0 10px 28px rgba(37,211,102,.22);
+}
+.btn-wa-logo{display:inline-flex;flex-shrink:0;filter:drop-shadow(0 0 6px rgba(37,211,102,.45));}
+.btn-wa-logo svg{display:block;}
+/* availability status */
+.status-pill{
+  display:inline-flex;align-items:center;gap:10px;margin-top:26px;
+  font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.04em;color:var(--text);
+  border:1px solid var(--line);border-radius:999px;padding:9px 16px;
+  background:rgba(18,21,27,.7);
+}
+/* mega button with rotating gradient border */
+.btn-mega-frame{
+  position:relative;display:inline-flex;border-radius:999px;padding:2px;overflow:hidden;
+  isolation:isolate;
+}
+.btn-mega-frame::before{
+  content:'';position:absolute;inset:-150%;z-index:-1;
+  background:conic-gradient(var(--violet), var(--cyan), var(--violet));
+}
+.btn--mega{
+  background:#0A0C10;color:var(--text);
+  font-size:13.5px;padding:16px 30px;border-radius:999px;
+}
+.btn--mega:hover{background:var(--text);color:#0A0C10;}
+.btn--mega::after{
+  content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.35),transparent);
+  transform:skewX(-18deg);
+}
+.btn--mega:hover::after{left:120%;}
+/* copy-to-clipboard chip */
+.copy-email-btn{cursor:pointer;font-family:'JetBrains Mono',monospace;}
+.copy-email-btn.is-copied{border-color:rgba(40,200,64,.7);color:#3ddc5f;}
+/* ambient orbs + beam inside the box */
+.contact-orb{position:absolute;border-radius:50%;pointer-events:none;filter:blur(60px);}
+.contact-orb.contact-orb--violet{width:260px;height:260px;left:-70px;bottom:-90px;background:rgba(124,108,240,.16);}
+.contact-orb.contact-orb--cyan{width:220px;height:220px;right:-60px;top:-70px;background:rgba(63,224,208,.10);}
+.contact-beam{
+  position:absolute;top:0;left:-200px;height:2px;width:200px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--cyan),transparent);
+}
+.contact-note{
+  margin-top:22px;font-family:'JetBrains Mono',monospace;font-size:11px;
+  letter-spacing:.08em;color:var(--muted-2);
+}
+
+/* ---------- CTA / CONTACT · RESPONSIVE ---------- */
+@media (max-width:900px){
+  .contact-card{padding:56px 24px;}
+}
+
+/* ---------- CTA / CONTACT · MOTION ---------- */
+/* mega CTA: rocket boosts up INSIDE the clipped gradient button */
+.btn-mega-rocket{
+  transform:translateY(125%);
+  transition:transform .5s cubic-bezier(.34,1.6,.64,1);
+}
+.btn--mega:hover .btn-mega-rocket{transform:translateY(4%);}
+.btn--gradient-border:hover{transform:translateY(-2px);}
+.btn--whatsapp:hover{transform:translateY(-2px);}
+/* WhatsApp logo: little wiggle on hover */
+.btn-wa-logo{transition:transform .35s cubic-bezier(.34,1.6,.64,1);}
+.btn--whatsapp:hover .btn-wa-logo{transform:rotate(-12deg) scale(1.12);}
+/* mega button: rotating gradient border + shine sweep on hover */
+.btn-mega-frame::before{animation:rotBorder 3.5s linear infinite;}
+@keyframes rotBorder{to{transform:rotate(360deg);}}
+.btn--mega:hover{transform:none;}
+.btn--mega::after{transition:left .55s ease;}
+.btn--mega:active{transform:scale(.97);}
+/* ambient motion inside the box */
+.contact-orb.contact-orb--violet{animation:float 9s ease-in-out infinite;}
+.contact-orb.contact-orb--cyan{animation:float 11s ease-in-out infinite reverse;}
+.contact-beam{animation:beamRun 5s ease-in-out infinite;}
+@keyframes beamRun{0%{left:-200px;}60%,100%{left:100%;}}

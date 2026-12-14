@@ -1,0 +1,38 @@
+/* =====================================================
+   PROCESS LIST  (css/process.css)
+   -----------------------------------------------------
+   5 stages: badge rows + deliverables.
+   ===================================================== */
+
+/* ---------- PROCESS LIST · LOOK ---------- */
+/* deliverable line ("You get: …") */
+.process-deliverable{
+  display:inline-flex;align-items:center;gap:8px;margin-top:14px;
+  font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.06em;
+  color:var(--cyan);
+}
+.process-deliverable::before{content:'\2192';color:var(--muted-2);}
+.process-list{border-top:1px solid var(--line);}
+.process-item{
+  display:grid;grid-template-columns:80px 1fr 1.3fr;gap:32px;
+  padding:34px 0;border-bottom:1px solid var(--line);
+  align-items:start;position:relative;
+}
+.process-item:hover{background:rgba(124,108,240,.03);}
+.process-item:hover .step-badge{color:var(--cyan);box-shadow:0 0 22px rgba(124,108,240,.5);}
+.process-item h3{font-size:20px;letter-spacing:-.01em;}
+.process-item p{color:var(--muted);font-size:15px;line-height:1.6;}
+.process-meta{
+  display:inline-block;margin-top:10px;padding:4px 10px;border-radius:999px;
+  border:1px solid var(--line);background:rgba(24,28,36,.6);
+  font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.05em;color:var(--muted);
+}
+
+/* ---------- PROCESS LIST · RESPONSIVE ---------- */
+@media (max-width:900px){
+  .process-item{grid-template-columns:50px 1fr;gap:20px;}
+  .process-item > div:last-child{grid-column:2 / 3;}
+}
+
+/* ---------- PROCESS LIST · MOTION ---------- */
+.process-item{transition:background .3s;}

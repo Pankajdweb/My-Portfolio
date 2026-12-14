@@ -1,0 +1,151 @@
+/* =====================================================
+   ABOUT  (css/about.css)
+   -----------------------------------------------------
+   Avatar scene + reveal, scroll quote, body copy, experience timeline.
+   ===================================================== */
+
+/* ---------- ABOUT · LOOK ---------- */
+.about .about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:72px;align-items:center;}
+.about-visual{
+  aspect-ratio:4/5;border-radius:var(--radius);
+  background:var(--surface);border:1px solid var(--line);
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  perspective:900px;
+}
+.about-visual .about-orb{
+  position:absolute;width:220px;height:220px;border-radius:50%;
+  background:var(--grad);filter:blur(60px);opacity:.45;
+}
+.about-dot-grid{
+  position:absolute;inset:0;
+  background-image:radial-gradient(rgba(139,144,156,.16) 1px, transparent 1px);
+  background-size:22px 22px;
+  -webkit-mask-image:radial-gradient(circle at 50% 45%, #000, transparent 72%);
+  mask-image:radial-gradient(circle at 50% 45%, #000, transparent 72%);
+}
+.avatar-scene{
+  position:relative;width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  transform-style:preserve-3d;
+}
+.avatar-frame{
+  width:min(62%,250px);aspect-ratio:1;border-radius:50%;overflow:hidden;
+  position:relative;z-index:2;
+  box-shadow:0 20px 60px rgba(0,0,0,.5);
+}
+.avatar-frame::after{
+  content:'';position:absolute;inset:0;border-radius:50%;padding:2px;
+  background:linear-gradient(135deg,var(--violet),var(--cyan));
+  -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+}
+.avatar-img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  filter:saturate(.9);
+}
+.avatar-sheen{
+  position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.22) 50%,transparent 60%);
+}
+.avatar-ring{
+  position:absolute;width:min(78%,315px);aspect-ratio:1;border-radius:50%;
+  border:1px dashed rgba(124,108,240,.5);z-index:1;
+}
+.avatar-orbit{
+  position:absolute;width:min(78%,315px);aspect-ratio:1;border-radius:50%;z-index:3;
+}
+.avatar-orbit span{
+  position:absolute;top:-5px;left:calc(50% - 5px);width:10px;height:10px;border-radius:50%;
+  background:var(--cyan);box-shadow:0 0 14px rgba(63,224,208,.9);
+}
+.avatar-chip{
+  position:absolute;z-index:4;
+  font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.03em;color:var(--text);
+  background:rgba(18,21,27,.85);border:1px solid var(--line);border-radius:999px;
+  padding:8px 14px;backdrop-filter:blur(8px);
+}
+.avatar-chip span{display:inline-block;}
+.avatar-chip--top{top:15%;left:4%;}
+.avatar-chip--bottom{bottom:13%;right:4%;}
+.avatar-chip b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:600;}
+.about-quote{
+  font-size:clamp(24px,3vw,38px);
+  font-family:'Space Grotesk',sans-serif;font-weight:600;line-height:1.35;
+  letter-spacing:-.01em;margin-top:24px;
+}
+.about-quote-attribution{
+  display:block;margin-top:18px;
+  font-family:'Inter',sans-serif;font-size:15px;font-weight:400;color:var(--muted);
+}
+.about-body{margin-top:26px;color:var(--muted);font-size:16px;}
+.about-body + .about-body{margin-top:14px;}
+/* experience timeline — same hairline-row language as the process list */
+.exp-list{list-style:none;margin-top:34px;border-top:1px solid var(--line);}
+.exp-item{
+  display:grid;grid-template-columns:150px 1fr;gap:20px;
+  padding:20px 0;border-bottom:1px solid var(--line);
+}
+.exp-when{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.04em;color:var(--cyan);padding-top:3px;}
+.exp-role{font-size:17px;letter-spacing:-.01em;}
+.exp-org{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.04em;color:var(--muted-2);margin-top:4px;}
+.exp-desc{color:var(--muted);font-size:14.5px;line-height:1.6;margin-top:8px;}
+
+/* ---------- ABOUT · RESPONSIVE ---------- */
+@media (max-width:900px){
+  /* same weight as the desktop .about .about-grid rule, so it actually applies */
+  .about .about-grid{grid-template-columns:1fr;gap:40px;}
+  .about-visual{width:100%;max-width:420px;margin:0 auto;}
+  .exp-item{grid-template-columns:1fr;gap:6px;}
+}
+
+/* ---------- ABOUT · MOTION ---------- */
+.about-visual .about-orb{animation:float 7s ease-in-out infinite;}
+.avatar-scene{transition:transform .25s ease;}
+.avatar-frame{
+  clip-path:circle(0% at 50% 100%);
+  transition:clip-path 1.1s cubic-bezier(.2,.8,.2,1) .15s;
+}
+.avatar-img{
+  transform:scale(1.35);
+  transition:transform 1.5s cubic-bezier(.2,.8,.2,1) .15s;
+}
+.avatar-sheen{transform:translateX(-130%);}
+.avatar-ring{
+  opacity:0;transform:scale(.8) rotate(0deg);
+  transition:opacity .9s ease .5s, transform .9s cubic-bezier(.2,.8,.2,1) .5s;
+}
+.avatar-orbit{
+  opacity:0;transition:opacity .6s ease 1s;
+  animation:spinSlow 12s linear infinite;
+}
+@keyframes spinSlow{to{transform:rotate(360deg);}}
+.avatar-chip{
+  opacity:0;transform:translateY(14px);
+  transition:opacity .6s ease, transform .7s cubic-bezier(.2,.8,.2,1);
+}
+.avatar-chip span{animation:chipFloat 5.5s ease-in-out infinite;}
+.avatar-chip--top{transition-delay:.95s;}
+.avatar-chip--bottom{transition-delay:1.15s;}
+.avatar-chip--bottom span{animation-delay:1.4s;}
+@keyframes chipFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+.about-visual.is-visible .avatar-frame{clip-path:circle(75% at 50% 50%);}
+.about-visual.is-visible .avatar-img{transform:scale(1);}
+.about-visual.is-visible .avatar-sheen{animation:sheenSweep 1.2s ease .9s forwards;}
+.about-visual.is-visible .avatar-ring{opacity:1;transform:scale(1) rotate(180deg);}
+.about-visual.is-visible .avatar-orbit{opacity:1;}
+.about-visual.is-visible .avatar-chip{opacity:1;transform:translateY(0);}
+@keyframes sheenSweep{to{transform:translateX(130%);}}
+.about-quote-attribution{
+  opacity:0;transform:translateY(8px);
+  transition:opacity .6s ease .1s, transform .6s cubic-bezier(.2,.8,.2,1) .1s;
+}
+.about-quote-attribution.is-lit{opacity:1;transform:translateY(0);}
+
+/* ---------- ABOUT · REDUCED MOTION ---------- */
+@media (prefers-reduced-motion: reduce){
+  .about-quote-attribution{opacity:1;transform:none;}
+  .avatar-frame{clip-path:circle(75% at 50% 50%);}
+  .avatar-img{transform:scale(1);}
+  .avatar-ring,.avatar-orbit,.avatar-chip{opacity:1;transform:none;}
+}

@@ -1,0 +1,91 @@
+/* =====================================================
+   DESIGN-FLOW TABS  (css/design-flow.css)
+   -----------------------------------------------------
+   3 starting paths: tabs, sliding indicator, step panels.
+   ===================================================== */
+
+/* ---------- DESIGN-FLOW TABS · LOOK ---------- */
+.flow-tabs{
+  display:inline-flex;flex-wrap:wrap;position:relative;
+  background:var(--surface);border:1px solid var(--line);border-radius:999px;
+  padding:5px;gap:4px;margin-bottom:44px;
+}
+.flow-tab{
+  position:relative;z-index:1;padding:11px 20px;border-radius:999px;
+  font-family:'Inter',sans-serif;font-size:13.5px;font-weight:500;color:var(--muted);
+  background:none;border:none;cursor:pointer;white-space:nowrap;
+}
+.flow-tab:hover{color:var(--text);}
+.flow-tab.is-active{color:#0A0C10;}
+.flow-tab-indicator{
+  position:absolute;height:40px;border-radius:999px;background:var(--text);
+  z-index:0;
+}
+.flow-panel{display:none;}
+.flow-panel.is-active{display:block;}
+.flow-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+.flow-step{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px 24px 30px;position:relative;overflow:hidden;
+}
+.flow-step:hover{
+  border-color:rgba(124,108,240,.6);
+  box-shadow:0 14px 34px rgba(0,0,0,.35), 0 0 0 1px rgba(124,108,240,.15);
+}
+.flow-step:not(:last-child)::after{
+  content:'';position:absolute;top:46px;right:-20px;width:20px;height:2px;
+  background:linear-gradient(90deg,var(--violet),var(--cyan));z-index:2;
+}
+.flow-step:hover .step-badge{
+  color:var(--cyan);
+  box-shadow:0 0 22px rgba(124,108,240,.5);
+}
+.flow-step-ghost-number{
+  position:absolute;right:10px;bottom:-18px;
+  font-family:'Space Grotesk',sans-serif;font-size:96px;font-weight:700;line-height:1;
+  color:transparent;-webkit-text-stroke:1px var(--line);
+  user-select:none;pointer-events:none;
+}
+.flow-step:hover .flow-step-ghost-number{
+  -webkit-text-stroke-color:rgba(124,108,240,.45);
+}
+.flow-step h3{font-size:17px;margin-top:18px;position:relative;z-index:1;}
+.flow-step p{color:var(--muted);font-size:14px;margin-top:8px;position:relative;z-index:1;}
+.flow-note{
+  margin-top:28px;font-size:14.5px;color:var(--muted);
+  border-left:2px solid var(--violet);padding-left:16px;max-width:640px;
+}
+.flow-note b{color:var(--text);font-weight:600;}
+
+/* ---------- DESIGN-FLOW TABS · RESPONSIVE ---------- */
+@media (max-width:900px){
+  .flow-grid{grid-template-columns:1fr;}
+  .flow-step:not(:last-child)::after{
+    top:auto;bottom:-22px;right:auto;left:43px;width:2px;height:22px;
+    background:linear-gradient(180deg,var(--violet),var(--cyan));
+  }
+  .flow-tabs{border-radius:20px;}
+}
+
+/* ---------- DESIGN-FLOW TABS · MOTION ---------- */
+.flow-tab{transition:color .3s;}
+.flow-tab-indicator{
+  transition:left .35s cubic-bezier(.2,.8,.2,1), width .35s cubic-bezier(.2,.8,.2,1), top .35s cubic-bezier(.2,.8,.2,1);
+}
+/* active panel: steps + note stagger in */
+.flow-panel.is-active .flow-step{
+  opacity:0;transform:translateY(18px);
+  animation:stepIn .55s cubic-bezier(.2,.8,.2,1) forwards;
+}
+.flow-panel.is-active .flow-step:nth-child(1){animation-delay:.03s;}
+.flow-panel.is-active .flow-step:nth-child(2){animation-delay:.11s;}
+.flow-panel.is-active .flow-step:nth-child(3){animation-delay:.19s;}
+.flow-panel.is-active .flow-step:nth-child(4){animation-delay:.27s;}
+.flow-panel.is-active .flow-note{
+  opacity:0;animation:stepIn .55s ease forwards;animation-delay:.4s;
+}
+@keyframes stepIn{to{opacity:1;transform:translateY(0);}}
+.flow-step{transition:border-color .3s, transform .3s, box-shadow .3s;}
+.flow-step:hover{transform:translateY(-5px);}
+.flow-step-ghost-number{transition:-webkit-text-stroke-color .3s, transform .3s;}
+.flow-step:hover .flow-step-ghost-number{transform:translateY(-4px);}

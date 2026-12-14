@@ -1,0 +1,56 @@
+/* =====================================================
+   NAVBAR  (css/navbar.css)
+   -----------------------------------------------------
+   Scroll progress bar, header, scrollspy links.
+   ===================================================== */
+
+/* ---------- NAVBAR · LOOK ---------- */
+.scroll-progress{
+  position:fixed;top:0;left:0;height:2px;width:0%;z-index:110;
+  background:var(--grad);
+  box-shadow:0 0 12px rgba(124,108,240,.6);
+}
+header{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(10,12,16,.7);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+header.is-scrolled{background:rgba(10,12,16,.88);box-shadow:0 12px 40px rgba(0,0,0,.35);}
+nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 32px;max-width:1200px;margin:0 auto;
+}
+header.is-scrolled nav{padding:12px 32px;}
+.logo .logo-status-dot{width:7px;height:7px;border-radius:50%;background:#28C840;position:relative;flex-shrink:0;}
+.logo .logo-status-dot::after{
+  content:'';position:absolute;inset:-3px;border-radius:50%;
+  border:1px solid rgba(40,200,64,.5);
+}
+/* glass pill nav — same surface language as flow-tabs & drawer pills */
+.nav-links{
+  display:flex;gap:4px;font-size:13.5px;color:var(--muted);
+  padding:5px;border:1px solid var(--line);border-radius:999px;
+  background:rgba(18,21,27,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.nav-links a{position:relative;padding:8px 16px;border-radius:999px;}
+.nav-links a .nav-index{
+  font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--cyan);
+  vertical-align:super;margin-right:5px;
+}
+.nav-links a:hover{color:var(--text);background:rgba(124,108,240,.07);}
+.nav-links a.is-active{color:var(--text);background:rgba(124,108,240,.14);}
+
+/* ---------- NAVBAR · RESPONSIVE ---------- */
+@media (max-width:900px){
+  .nav-links{display:none;}
+}
+
+/* ---------- NAVBAR · MOTION ---------- */
+header{transition:background .4s, box-shadow .4s;}
+nav{transition:padding .4s cubic-bezier(.2,.8,.2,1);}
+.logo .logo-status-dot::after{animation:pulseRing 2.4s ease-out infinite;}
+.nav-links a{transition:color .25s, background .25s;}
+.nav-links a .nav-index{opacity:.65;transition:opacity .25s;}
+.nav-links a:hover .nav-index, .nav-links a.is-active .nav-index{opacity:1;}

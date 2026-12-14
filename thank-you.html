@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thank you — Pankaj Kumar, Webflow Developer</title>
+    <meta
+      name="description"
+      content="Thanks for your project inquiry. Here's what happens next."
+    />
+    <!-- Conversion page: keep it out of search results (search visits would
+         otherwise count as fake conversions) but let crawlers follow links. -->
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href="https://pankajbuilds.com/thank-you" />
+    <meta name="theme-color" content="#0A0C10" />
+
+    <!-- ============ CONVERSION TRACKING ============
+         Reaching this page = one lead. Paste your campaign tags right here:
+         Google Ads conversion tag, GA4, Meta Pixel, LinkedIn Insight, etc.
+
+         If you use Google Tag Manager, you don't need to paste anything else:
+         the script below pushes a GA4-standard "generate_lead" event. Create a
+         GTM trigger on that event and fire your conversion tags from it.
+
+         The event only fires when the visitor actually came from the inquiry
+         form (?sent=1) and only once per browser session, so refreshes and
+         direct visits don't inflate your numbers. -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      (function () {
+        var fromForm = /[?&]sent=1(&|$)/.test(location.search);
+        var counted = false;
+        try { counted = sessionStorage.getItem('lead-counted') === '1'; } catch (e) {}
+        if (fromForm && !counted) {
+          window.dataLayer.push({ event: 'generate_lead', lead_source: 'website_inquiry' });
+          try { sessionStorage.setItem('lead-counted', '1'); } catch (e) {}
+        }
+      })();
+    </script>
+
+    <!-- Fonts are self-hosted (fonts/ + @font-face in css/global.css) -->
+    <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Same design system as the home page; thank-you.css adds only what's unique here -->
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/cursor.css" />
+    <link rel="stylesheet" href="css/background.css" />
+    <link rel="stylesheet" href="css/navbar.css" />
+    <link rel="stylesheet" href="css/contact.css" />
+    <link rel="stylesheet" href="css/footer.css" />
+    <link rel="stylesheet" href="css/thank-you.css" />
+  </head>
+
+  <body>
+    <div class="cursor" data-el="cursor" aria-hidden="true">
+      <div id="cursor-dot" class="cursor-dot" data-el="cursor-dot"></div>
+      <div id="cursor-ring" class="cursor-ring" data-el="cursor-ring"></div>
+    </div>
+
+    <div class="bg-shapes" aria-hidden="true">
+      <span class="bg-shape bg-shape--ring" data-speed="0.05"></span>
+      <span class="bg-shape bg-shape--dashed-ring" data-speed="0.12"></span>
+      <span class="bg-shape bg-shape--crosshair" data-speed="0.15"></span>
+      <span class="bg-shape bg-shape--glyph bg-shape--glyph-prompt" data-speed="0.06">&gt;_</span>
+    </div>
+
+    <header data-el="header">
+      <nav>
+        <a href="index.html" class="logo"
+          ><span class="logo-status-dot" aria-hidden="true"></span>Pankaj<span
+            >.</span
+          ></a
+        >
+        <a href="index.html" class="btn btn--ghost" data-hover>← Back to home</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="thanks">
+        <div class="container">
+          <div class="contact-card thanks-card">
+            <span class="contact-beam" aria-hidden="true"></span>
+            <span class="contact-orb contact-orb--violet" aria-hidden="true"></span>
+            <span class="contact-orb contact-orb--cyan" aria-hidden="true"></span>
+
+            <div class="thanks-icon" aria-hidden="true">✓</div>
+            <div class="eyebrow" style="justify-content: center">Inquiry received</div>
+            <h1>Thank you — your project is in good hands.</h1>
+            <p>
+              If your email app opened with your details filled in, just hit
+              send. I personally read every inquiry and reply within 24 hours,
+              usually much sooner.
+            </p>
+            <div class="status-pill">
+              <span class="status-dot"></span>Available for new projects ·
+              replies within 24h
+            </div>
+
+            <ol class="thanks-steps" aria-label="What happens next">
+              <li class="thanks-step">
+                <span class="step-badge">01</span>
+                <h2>I review your brief</h2>
+                <p>
+                  I go through your goals, starting point and timeline, and reply
+                  within 24 hours.
+                </p>
+              </li>
+              <li class="thanks-step">
+                <span class="step-badge">02</span>
+                <h2>Free 30-minute call</h2>
+                <p>
+                  We talk through scope, budget and the best path to a live
+                  Webflow site, with no obligation.
+                </p>
+              </li>
+              <li class="thanks-step">
+                <span class="step-badge">03</span>
+                <h2>Fixed quote in 48h</h2>
+                <p>
+                  You get a fixed-price scope in writing, so there are no
+                  hourly-billing surprises.
+                </p>
+              </li>
+            </ol>
+
+            <div class="contact-actions">
+              <a href="index.html#projects" class="btn btn--primary" data-magnetic data-hover
+                >See recent work →</a
+              >
+              <a
+                href="https://wa.me/918427850283?text=Hi%20Pankaj%2C%20I%20just%20sent%20a%20project%20inquiry%20from%20your%20website."
+                class="btn btn--whatsapp"
+                target="_blank"
+                rel="noopener"
+                aria-label="Message me on WhatsApp (opens in a new tab)"
+                data-magnetic
+                data-hover
+                ><span class="btn-wa-logo" aria-hidden="true"
+                  ><svg viewBox="0 0 24 24" width="18" height="18" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                      fill="#25D366"
+                      d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"
+                    /></svg></span
+                >Message me</a
+              >
+            </div>
+            <div class="contact-note">
+              Email didn't open? Write to hello@pankajbuilds.com directly.
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <a href="index.html" class="logo"
+          >Pankaj Kumar<span style="color: var(--violet)">.</span></a
+        >
+        <ul class="social-links">
+          <li><a href="https://twitter.com/Pankaj_devweb" target="_blank" rel="noopener" data-hover>Twitter</a></li>
+          <li><a href="https://www.instagram.com/uidevux/" target="_blank" rel="noopener" data-hover>Instagram</a></li>
+          <li><a href="https://www.linkedin.com/in/pankaj-kumar-3bab9716a/" target="_blank" rel="noopener" data-hover>LinkedIn</a></li>
+          <li><a href="https://github.com/Pankajdweb" target="_blank" rel="noopener" data-hover>GitHub</a></li>
+        </ul>
+        <div class="footer-meta">
+          © 2026 Pankaj Kumar · Built in Webflow, obviously
+        </div>
+      </div>
+    </footer>
+
+    <!-- same script as the home page: every section's init quietly skips
+         elements that aren't here, so only cursor/header/buttons/background run -->
+    <script src="script.js"></script>
+  </body>
+</html>
