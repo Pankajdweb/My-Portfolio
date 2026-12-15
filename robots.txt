@@ -1,0 +1,7 @@
+# pankajbuilds.com: all search engines and AI search crawlers (Googlebot, Bingbot, OAI-SearchBot,
+# PerplexityBot, Claude-SearchBot and others) may crawl the site. Conversion pages carry their own
+# noindex meta tag instead of being blocked here, so crawlers can still see that tag.
+User-agent: *
+Allow: /
+
+Sitemap: https://pankajbuilds.com/sitemap.xml

@@ -133,3 +133,193 @@
     if (visible) loop();
   }, { threshold: 0.25 }).observe(stage);
 })();
+
+/* How it works (homepage): four project paths as tabs ([data-process]).
+   Tabs use roving tabindex with arrow, Home, and End keys. Panels are listed in turn without JS;
+   JS hides the inactive ones. [data-process-goto] jumps to another path (migration -> redesign).
+   In the active path, a progress line fills as the steps scroll past the middle of the screen and
+   each step number lights up when reached. Reduced motion shows the line and numbers complete. */
+(() => {
+  const root = document.querySelector('[data-process]');
+  if (!root) return;
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tabs = Array.from(root.querySelectorAll('[data-process-tab]'));
+  const panels = Array.from(root.querySelectorAll('[data-process-panel]'));
+  let active = 0;
+  let enterTimer;
+
+  panels.forEach(panel => {
+    panel.querySelectorAll('.hp-step').forEach((step, i) => step.style.setProperty('--i', i));
+  });
+
+  function select(index, { focus = false, animate = true } = {}) {
+    active = (index + tabs.length) % tabs.length;
+    tabs.forEach((tab, i) => {
+      const selected = i === active;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      panels[i].hidden = !selected;
+      panels[i].classList.toggle('is-active', selected);
+    });
+    const panel = panels[active];
+    if (animate && !reduceMotion) {
+      panel.classList.remove('is-entering');
+      void panel.offsetWidth; // restart the entrance animation
+      panel.classList.add('is-entering');
+      clearTimeout(enterTimer);
+      enterTimer = setTimeout(() => panel.classList.remove('is-entering'), 1000);
+    }
+    if (focus) {
+      tabs[active].focus({ preventScroll: true });
+      tabs[active].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+    update();
+  }
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => select(i));
+    tab.addEventListener('keydown', event => {
+      const keys = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 };
+      if (!(event.key in keys)) return;
+      event.preventDefault();
+      select(keys[event.key], { focus: true });
+    });
+  });
+  root.querySelectorAll('[data-process-goto]').forEach(button => {
+    button.addEventListener('click', () => {
+      select(Number(button.dataset.processGoto), { focus: true });
+      root.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    });
+  });
+
+  /* progress line + reached numbers, for the active path only */
+  let queued = false;
+  function update() {
+    queued = false;
+    const list = panels[active].querySelector('.hp-steps');
+    if (!list) return;
+    const steps = list.querySelectorAll('.hp-step');
+    if (reduceMotion) {
+      list.style.setProperty('--hp-progress', 1);
+      steps.forEach(step => step.classList.add('is-reached'));
+      return;
+    }
+    const mark = window.innerHeight * 0.6;
+    const box = list.getBoundingClientRect();
+    const span = box.height - 44;
+    const progress = span > 0 ? Math.min(Math.max((mark - box.top - 22) / span, 0), 1) : 1;
+    list.style.setProperty('--hp-progress', progress.toFixed(3));
+    steps.forEach(step => {
+      step.classList.toggle('is-reached', step.getBoundingClientRect().top + 38 <= mark);
+    });
+  }
+  const queue = () => {
+    if (!queued) { queued = true; requestAnimationFrame(update); }
+  };
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+
+  select(0, { animate: false });
+})();
+
+/* Selected work slider ([data-work-slider]). The track scrolls natively with scroll snap; this adds
+   previous/next buttons (one project per press), the "01 / 06" counter, the progress bar, and
+   click-and-drag for mouse users (a drag never opens a project link). Nothing auto-advances. */
+(() => {
+  const slider = document.querySelector('[data-work-slider]');
+  if (!slider) return;
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const track = slider.querySelector('[data-work-track]');
+  const slides = Array.from(track.children);
+  const prev = slider.querySelector('[data-work-prev]');
+  const next = slider.querySelector('[data-work-next]');
+  const current = slider.querySelector('[data-work-current]');
+  const progress = slider.querySelector('[data-work-progress]');
+  const behavior = reduceMotion ? 'auto' : 'smooth';
+
+  const padding = () => parseFloat(getComputedStyle(track).paddingLeft) || 0;
+  const maxScroll = () => track.scrollWidth - track.clientWidth;
+  // index of the slide whose left edge is closest to the snap line
+  function nearest() {
+    const line = track.scrollLeft + padding();
+    let best = 0;
+    slides.forEach((slide, i) => {
+      if (Math.abs(slide.offsetLeft - line) < Math.abs(slides[best].offsetLeft - line)) best = i;
+    });
+    return track.scrollLeft >= maxScroll() - 2 ? slides.length - 1 : best;
+  }
+  function goTo(index) {
+    const i = Math.max(0, Math.min(slides.length - 1, index));
+    track.scrollTo({ left: slides[i].offsetLeft - padding(), behavior });
+  }
+
+  let queued = false;
+  function update() {
+    queued = false;
+    const max = maxScroll();
+    const ratio = max > 0 ? track.scrollLeft / max : 1;
+    const visible = track.clientWidth / track.scrollWidth;
+    progress.style.setProperty('--hw-progress', (visible + (1 - visible) * ratio).toFixed(3));
+    current.textContent = String(nearest() + 1).padStart(2, '0');
+    prev.disabled = track.scrollLeft <= 2;
+    next.disabled = track.scrollLeft >= max - 2;
+  }
+  const queue = () => {
+    if (!queued) { queued = true; requestAnimationFrame(update); }
+  };
+
+  // step to the next card edge beyond the current position (works near the end, where the
+  // last cards can't scroll all the way to the left edge)
+  const edges = () => slides.map(slide => Math.min(slide.offsetLeft - padding(), maxScroll()));
+  prev.addEventListener('click', () => {
+    const target = edges().filter(left => left < track.scrollLeft - 2).pop();
+    track.scrollTo({ left: target === undefined ? 0 : target, behavior });
+  });
+  next.addEventListener('click', () => {
+    const target = edges().find(left => left > track.scrollLeft + 2);
+    track.scrollTo({ left: target === undefined ? maxScroll() : target, behavior });
+  });
+  track.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+
+  /* mouse drag (touch and pens already scroll natively) */
+  let startX = 0;
+  let startScroll = 0;
+  let pointerId = null;
+  let dragged = false;
+  track.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    pointerId = event.pointerId;
+    startX = event.clientX;
+    startScroll = track.scrollLeft;
+    dragged = false;
+  });
+  track.addEventListener('pointermove', event => {
+    if (event.pointerId !== pointerId) return;
+    const dx = event.clientX - startX;
+    if (!dragged && Math.abs(dx) > 6) {
+      dragged = true;
+      track.classList.add('is-dragging');
+      track.setPointerCapture(pointerId);
+    }
+    if (dragged) track.scrollLeft = startScroll - dx;
+  });
+  function endDrag(event) {
+    if (event.pointerId !== pointerId) return;
+    pointerId = null;
+    if (!dragged) return;
+    track.classList.remove('is-dragging');
+    goTo(nearest()); // settle on the closest project
+  }
+  track.addEventListener('pointerup', endDrag);
+  track.addEventListener('pointercancel', endDrag);
+  // a drag must not open the link under the pointer
+  track.addEventListener('click', event => {
+    if (dragged) { event.preventDefault(); event.stopPropagation(); dragged = false; }
+  }, true);
+  track.addEventListener('dragstart', event => event.preventDefault());
+
+  update();
+})();

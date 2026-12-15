@@ -3,6 +3,12 @@
   "configurations": [
     {
       "name": "portfolio",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "8010", "--bind", "127.0.0.1"],
+      "port": 8010
+    },
+    {
+      "name": "portfolio-windows",
       "runtimeExecutable": "py",
       "runtimeArgs": ["-m", "http.server", "8010", "--bind", "127.0.0.1"],
       "port": 8010

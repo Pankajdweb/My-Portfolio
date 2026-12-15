@@ -520,6 +520,189 @@
     form.hidden = false;
   }
 
+  /* Inquiry fallback: copy the email address ([data-copy-email]) for visitors without an email app.
+     Announces the result through [data-copy-status]; falls back to a mailto link if copying fails. */
+  function initCopyEmail() {
+    const button = document.querySelector('[data-copy-email]');
+    if (!button) return;
+    const chip = button.querySelector('b');
+    const email = button.dataset.copyEmail;
+    const status = document.querySelector('[data-copy-status]');
+    let timer;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(email);
+        button.classList.add('is-copied');
+        chip.textContent = 'Copied';
+        if (status) status.textContent = 'Email address copied.';
+      } catch {
+        window.location.href = 'mailto:' + email;
+        return;
+      }
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        button.classList.remove('is-copied');
+        chip.textContent = 'Copy';
+        if (status) status.textContent = '';
+      }, 2000);
+    });
+  }
+
+  /* Promo popup ([data-promo], a native <dialog>). On phones (650px and below) it opens as a small
+     non-modal banner (dialog.show()) instead of a modal. Opens once, 8 seconds after the page loads, counted
+     only while the tab is visible. It is skipped if the visitor is already in the inquiry section or
+     typing in a form field, and is not shown again for 7 days after it opens (localStorage). Esc, the
+     close button, "Maybe later", and a click on the backdrop close it; the CTA closes it and goes to
+     the form. Focus returns to where it was. If the visitor is busy at 8 seconds, it retries every 5 seconds.
+     ?promo in the URL ignores the 7-day rule (for testing). */
+  function initPromo() {
+    const dialog = document.querySelector('[data-promo]');
+    if (!dialog || typeof dialog.showModal !== 'function') return;
+
+    const KEY = 'pb-promo-seen';
+    const DELAY = 8000;
+    const QUIET_DAYS = 7;
+    const forced = new URLSearchParams(window.location.search).has('promo');
+    let lastFocus = null;
+
+    function recentlySeen() {
+      try {
+        const seen = Number(localStorage.getItem(KEY));
+        return seen && Date.now() - seen < QUIET_DAYS * 864e5;
+      } catch { return false; }
+    }
+    function remember() {
+      try { localStorage.setItem(KEY, String(Date.now())); } catch { /* private mode: show again next visit */ }
+    }
+    function busy() {
+      const inquiry = document.getElementById('inquiry');
+      const box = inquiry && inquiry.getBoundingClientRect();
+      const inInquiry = box && box.top < window.innerHeight * 0.6 && box.bottom > 0;
+      const typing = document.activeElement && document.activeElement.matches('input, textarea, select');
+      return inInquiry || typing || document.querySelector('dialog[open]');
+    }
+    const small = window.matchMedia('(max-width: 650px)');
+    function onKey(event) {
+      if (event.key === 'Escape' && dialog.open) dialog.close();
+    }
+    function open() {
+      if (busy()) { setTimeout(open, 5000); return; } // try again once they are done
+      lastFocus = document.activeElement;
+      if (small.matches) {
+        // phones: a small non-modal banner; the page stays usable and keeps its focus
+        dialog.show();
+        if (lastFocus && lastFocus !== document.body) lastFocus.focus({ preventScroll: true });
+        else if (document.activeElement) document.activeElement.blur();
+        document.documentElement.classList.add('promo-banner-open');
+        document.addEventListener('keydown', onKey);
+      } else {
+        dialog.showModal();
+      }
+      remember();
+    }
+
+    dialog.addEventListener('close', () => {
+      document.documentElement.classList.remove('promo-banner-open');
+      document.removeEventListener('keydown', onKey);
+      if (lastFocus && document.contains(lastFocus) && lastFocus !== document.body) lastFocus.focus({ preventScroll: true });
+    });
+    dialog.querySelectorAll('[data-promo-close]').forEach(button => {
+      button.addEventListener('click', event => { event.preventDefault(); dialog.close(); });
+    });
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close(); // click on the backdrop
+    });
+    dialog.querySelector('[data-promo-cta]').addEventListener('click', () => {
+      lastFocus = null;
+      dialog.close();
+    });
+
+    if (recentlySeen() && !forced) return;
+
+    // count 8 seconds of visible time
+    let remaining = DELAY;
+    let started = 0;
+    let timer = null;
+    function start() {
+      if (timer || document.hidden) return;
+      started = Date.now();
+      timer = setTimeout(open, remaining);
+    }
+    function pause() {
+      if (!timer) return;
+      clearTimeout(timer);
+      timer = null;
+      remaining = Math.max(0, remaining - (Date.now() - started));
+    }
+    document.addEventListener('visibilitychange', () => (document.hidden ? pause() : start()));
+    start();
+  }
+
+  /* Promise toast ([data-promise-toast]): the announcement bar's message in a small card that slides in
+     from the right once the hero has scrolled out of view. It slides away again when the visitor scrolls
+     back to the hero, reaches the pay-later card or the form, or while the promo popup is open. Closing it
+     (or following "See how") keeps it away for the rest of the visit (sessionStorage). CSS hides it below
+     650px, where the sticky CTA carries the same message. */
+  function initPromiseToast() {
+    const toast = document.querySelector('[data-promise-toast]');
+    const hero = document.querySelector('.campaign-hero');
+    if (!toast || !hero || !('IntersectionObserver' in window)) return;
+
+    const KEY = 'pb-toast-closed';
+    const promo = document.querySelector('[data-promo]');
+    const state = { pastHero: false, nearForm: false };
+    let dismissed = false;
+    try { dismissed = sessionStorage.getItem(KEY) === '1'; } catch { /* storage blocked */ }
+    let showTimer;
+    let hideTimer;
+
+    function show() {
+      clearTimeout(hideTimer);
+      toast.hidden = false;
+      requestAnimationFrame(() => requestAnimationFrame(() => toast.classList.add('is-visible')));
+    }
+    function hide() {
+      clearTimeout(showTimer);
+      if (toast.hidden) return;
+      if (toast.contains(document.activeElement)) document.activeElement.blur();
+      toast.classList.remove('is-visible');
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => { toast.hidden = true; }, 600);
+    }
+    function update() {
+      const wanted = !dismissed && state.pastHero && !state.nearForm && !(promo && promo.open);
+      if (!wanted) { hide(); return; }
+      if (!toast.classList.contains('is-visible')) {
+        clearTimeout(showTimer);
+        showTimer = setTimeout(show, 600); // a short pause after leaving the hero
+      }
+    }
+    function dismiss() {
+      dismissed = true;
+      try { sessionStorage.setItem(KEY, '1'); } catch { /* storage blocked */ }
+      hide();
+    }
+
+    new IntersectionObserver(([entry]) => {
+      state.pastHero = !entry.isIntersecting;
+      update();
+    }).observe(hero);
+
+    const formTargets = ['pay-later', 'inquiry'].map(id => document.getElementById(id)).filter(Boolean);
+    const nearby = new Set();
+    const formObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => (entry.isIntersecting ? nearby.add(entry.target) : nearby.delete(entry.target)));
+      state.nearForm = nearby.size > 0;
+      update();
+    }, { rootMargin: '0px 0px -20% 0px' });
+    formTargets.forEach(el => formObserver.observe(el));
+
+    if (promo) new MutationObserver(update).observe(promo, { attributes: true, attributeFilter: ['open'] });
+
+    toast.querySelector('[data-promise-toast-close]').addEventListener('click', dismiss);
+    toast.querySelector('[data-promise-toast-link]').addEventListener('click', dismiss);
+  }
+
   initScrollChrome();
   initReveal();
   initRotator();
@@ -532,4 +715,7 @@
   initStickyCta();
   initPlanFinder();
   initCampaignInquiry();
+  initCopyEmail();
+  initPromo();
+  initPromiseToast();
 })();

@@ -86,6 +86,7 @@
 .campaign-button--outline:hover { border-color: var(--campaign-accent); background: var(--campaign-accent-soft); }
 .campaign-text-link { color: var(--campaign-accent-strong); font-size: 14px; font-weight: 600; }
 .campaign-text-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.campaign-faq p .campaign-text-link { font-size: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- type ---------- */
 .campaign h1, .campaign h2, .campaign h3 { line-height: 1.04; letter-spacing: -.045em; }
@@ -511,9 +512,6 @@
 .cta-bg span { position: absolute; border-radius: 50%; filter: blur(80px); }
 .cta-bg span:first-child { width: 480px; height: 480px; left: -120px; bottom: -120px; background: #d5dbff; }
 .cta-bg span:last-child { width: 420px; height: 420px; right: -80px; top: -80px; background: #eadfff; }
-.next-steps { display: grid; gap: 12px; margin-top: 28px; list-style: none; }
-.next-steps li { display: flex; align-items: center; gap: 12px; }
-.next-steps span { display: grid; place-items: center; flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--campaign-ink); color: #fff; font: 600 12px var(--campaign-mono); }
 /* pay-later card beside the form */
 .pay-later { margin-top: 28px; padding: 20px; border: 1px solid #3448f026; border-radius: 18px; background: #ffffffcc; box-shadow: var(--campaign-shadow); scroll-margin-top: 96px; }
 .pay-later-title { display: flex; align-items: center; gap: 8px; color: var(--campaign-ink); font: 600 17px 'Space Grotesk', sans-serif; letter-spacing: -.01em; }
@@ -539,10 +537,6 @@
 .pay-steps .is-free span { color: var(--campaign-ink); font-weight: 500; }
 .pay-note { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--campaign-border); color: var(--campaign-muted); font-size: 13px; line-height: 1.5; }
 
-.campaign-person { display: flex; align-items: center; gap: 12px; margin-top: 30px; }
-.campaign-person img { border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 3px #fff, 0 0 0 4.5px #3448f04d; }
-.campaign-person div { display: grid; }
-.campaign-person a { color: var(--campaign-muted); font-size: 14px; overflow-wrap: anywhere; }
 .form-card { padding: clamp(22px, 3.5vw, 36px); border: 1px solid #fff; border-radius: 24px; background: #ffffffd9; backdrop-filter: blur(10px); box-shadow: 0 40px 80px -40px #1b2a8a59, 0 0 0 1px var(--campaign-border); }
 .campaign-form { width: 100%; }
 .type-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; border: 0; }
@@ -592,6 +586,111 @@
 .hero-blob--b { animation: campaign-drift 19s ease-in-out -6s infinite reverse; }
 
 /* ---------- responsive ---------- */
+/* ---------- final CTA / inquiry (homepage and landing page, `.hc-section`) ----------
+   Heading row, then the form card (primary, wider) beside a side column:
+   person + proof, what happens next (with timings), the pay-later card. Fallback contacts sit
+   under the form (copy email, WhatsApp) because a mailto draft fails without an email app. */
+.hc-section { padding: clamp(64px, 8vw, 112px) 0 clamp(56px, 6.5vw, 88px); }
+.hc-head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 16px clamp(28px, 5vw, 72px); align-items: end; margin-bottom: clamp(28px, 4vw, 44px); }
+.hc-head .h-index, .hc-head .campaign-label { margin-bottom: 14px; }
+.hc-head h2 { max-width: 14ch; }
+.hc-head-side p:not(.h-available) { color: var(--campaign-muted); font-size: 17px; line-height: 1.55; }
+.hc-head .h-available { margin-bottom: 12px; }
+
+.hc-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr); gap: clamp(18px, 2.6vw, 32px); align-items: stretch; }
+.hc-form { display: flex; flex-direction: column; }
+.hc-form .campaign-form { margin-bottom: 18px; }
+.hc-form-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--campaign-border); }
+.hc-form-head h3 { font: 600 22px 'Space Grotesk', sans-serif; letter-spacing: -.02em; }
+.hc-form-head p { color: var(--campaign-muted); font: 500 12px var(--campaign-mono); }
+.hc-form .campaign-note { text-align: center; }
+
+.hc-alt { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-top: auto; padding-top: 16px; border-top: 1px dashed var(--campaign-border); }
+.hc-alt > p { color: var(--campaign-muted); font-size: 13.5px; }
+.hc-alt-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.hc-copy, .hc-chat { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 6px 6px 6px 14px; border: 1px solid var(--campaign-border); border-radius: 999px; background: #fff; color: var(--campaign-ink); font: 500 13.5px 'Inter', sans-serif; cursor: pointer; transition: border-color .2s, color .2s; }
+.hc-chat { padding-right: 14px; }
+.hc-copy b { padding: 4px 10px; border-radius: 999px; background: var(--campaign-accent-soft); color: var(--campaign-accent); font: 600 11.5px var(--campaign-mono); transition: background-color .2s, color .2s; }
+.hc-copy:hover, .hc-chat:hover { border-color: var(--campaign-accent); }
+.hc-copy.is-copied b { background: #12b88626; color: #0c8a63; }
+
+.hc-side { display: grid; gap: 14px; }
+.hc-side .pay-later { margin-top: 0; }
+.hc-person { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; align-items: center; padding: 18px 20px; border-radius: 18px; background: var(--campaign-ink); color: #c9cde0; }
+.hc-person img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: top; box-shadow: 0 0 0 3px #ffffff1f; }
+.hc-person p { font-size: 14px; line-height: 1.5; }
+.hc-person-name { color: #fff; font: 600 17px 'Space Grotesk', sans-serif; letter-spacing: -.01em; }
+.hc-person .hc-proof { margin-top: 6px; color: #a3a9c2; font-size: 12.5px; }
+.hc-proof .stars { color: #f5a623; letter-spacing: 1px; }
+.hc-proof strong { color: #fff; }
+
+.hc-next { padding: 20px; border: 1px solid var(--campaign-border); border-radius: 18px; background: #ffffffcc; box-shadow: var(--campaign-shadow); }
+.hc-label { color: var(--campaign-accent); font: 500 11.5px var(--campaign-mono); letter-spacing: .06em; text-transform: uppercase; }
+.hc-next ol { position: relative; display: grid; gap: 14px; margin-top: 14px; list-style: none; counter-reset: hc; }
+.hc-next ol::before { content: ''; position: absolute; top: 12px; bottom: 12px; left: 11px; width: 2px; background: linear-gradient(180deg, var(--campaign-accent), var(--campaign-violet)); opacity: .25; }
+.hc-next li { position: relative; display: grid; padding-left: 38px; counter-increment: hc; color: var(--campaign-muted); font-size: 14px; line-height: 1.45; }
+.hc-next li::before { content: counter(hc); position: absolute; top: 0; left: 0; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--campaign-ink); color: #fff; font: 600 11.5px var(--campaign-mono); }
+.hc-next strong { color: var(--campaign-ink); font-size: 15px; }
+.hc-when { order: -1; margin-bottom: 1px; color: var(--campaign-accent); font: 500 11px var(--campaign-mono); letter-spacing: .02em; }
+.h-available { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 14px; padding: 5px 12px; border-radius: 999px; background: #dcf5ec; color: #0c7a59; font-size: 13.5px; font-weight: 600; }
+.h-available i { width: 8px; height: 8px; border-radius: 50%; background: var(--campaign-mint); box-shadow: 0 0 0 0 #12b88680; animation: campaign-pulse 2s infinite; }
+@keyframes campaign-pulse { 70% { box-shadow: 0 0 0 8px #12b88600; } 100% { box-shadow: 0 0 0 0 #12b88600; } }
+
+/* ---------- promise toast: the announcement bar as a small card from the right (webflow.js) ---------- */
+.promise-toast { position: fixed; z-index: 40; right: 24px; bottom: 24px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; width: min(340px, calc(100% - 48px)); padding: 16px 14px 16px 16px; border: 1px solid #ffffff1f; border-radius: 18px; background: var(--campaign-ink); color: #a3a9c2; box-shadow: 0 24px 60px -20px #0b0d18b3; font-size: 13.5px; line-height: 1.45; opacity: 0; transform: translateX(calc(100% + 32px)); transition: transform .55s var(--campaign-ease), opacity .4s; }
+.promise-toast.is-visible { opacity: 1; transform: none; }
+.promise-toast[hidden] { display: none; }
+.promise-toast::before { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(100deg, transparent 30%, #7a5cff2e 50%, transparent 70%); background-size: 250% 100%; animation: campaign-toast-sheen 5s ease-in-out infinite; pointer-events: none; }
+@keyframes campaign-toast-sheen { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+.promise-toast > * { position: relative; }
+.promise-toast-icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--campaign-grad); color: #fff; font-size: 15px; box-shadow: 0 8px 20px -8px #7a5cffcc; }
+.promise-toast-badge { justify-self: start; width: fit-content; margin-bottom: 6px; padding: 2px 8px; border-radius: 999px; background: #12b88633; color: #6ff0c2; font: 500 10.5px var(--campaign-mono); letter-spacing: .04em; text-transform: uppercase; }
+.promise-toast-title { color: #fff; font: 600 15px/1.3 'Space Grotesk', sans-serif; letter-spacing: -.01em; }
+.promise-toast-text { margin-top: 4px; }
+.promise-toast a { display: inline-block; margin-top: 8px; color: #a9b4ff; font-weight: 600; }
+.promise-toast a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.promise-toast-close { display: grid; place-items: center; width: 28px; height: 28px; margin: -4px -2px 0 0; border: 0; border-radius: 50%; background: #ffffff14; color: #c9cde0; font-size: 17px; line-height: 1; cursor: pointer; transition: background-color .2s, color .2s; }
+.promise-toast-close:hover, .promise-toast-close:focus-visible { background: #fff; color: var(--campaign-ink); }
+
+/* ---------- promo popup (native <dialog>, opened by webflow.js after 8 seconds) ----------
+   Desktop: centered card with a dark comparison panel on the left. Phones: a bottom sheet that
+   leaves the top of the page visible. Opens with a fade and rise; static under reduced motion. */
+.promo { width: min(760px, calc(100% - 32px)); max-width: none; max-height: calc(100dvh - 32px); margin: auto; padding: 0; overflow: visible; border: 0; background: transparent; color: var(--campaign-ink); }
+.promo::backdrop { background: #0b0d18a6; backdrop-filter: blur(4px); }
+.promo[open] { animation: campaign-promo-in .45s var(--campaign-ease); }
+.promo[open]::backdrop { animation: campaign-promo-fade .35s ease; }
+@keyframes campaign-promo-in { from { opacity: 0; transform: translateY(18px) scale(.98); } }
+@keyframes campaign-promo-fade { from { opacity: 0; } }
+.promo-card { position: relative; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); overflow: hidden; border-radius: 24px; background: #fff; box-shadow: 0 40px 100px -30px #0b0d1899; }
+.promo-close-form { position: absolute; z-index: 2; top: 12px; right: 12px; }
+.promo-close { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--campaign-border); border-radius: 50%; background: #fff; color: var(--campaign-ink); font-size: 20px; line-height: 1; cursor: pointer; transition: background-color .2s, color .2s; }
+.promo-close:hover, .promo-close:focus-visible { background: var(--campaign-ink); color: #fff; }
+
+.promo-visual { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: 32px 26px; background: var(--campaign-ink); color: #a3a9c2; }
+.promo-visual::before { content: ''; position: absolute; inset: -40% -40% auto auto; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, #7a5cff66, transparent 70%); }
+.promo-visual > * { position: relative; }
+.promo-bar { display: grid; gap: 8px; font-size: 13px; }
+.promo-bar i { display: block; height: 12px; border-radius: 6px; transform-origin: left; }
+.promo-bar--them i { background: #ffffff2e; }
+.promo-bar--me span { color: #fff; font-weight: 600; }
+.promo-bar--me i { width: 52%; background: var(--campaign-grad); box-shadow: 0 6px 20px -6px #7a5cffaa; }
+.promo[open] .promo-bar i { animation: campaign-promo-grow 1s var(--campaign-ease) .25s both; }
+.promo[open] .promo-bar--me i { animation-delay: .45s; }
+@keyframes campaign-promo-grow { from { transform: scaleX(0); } }
+.promo-visual p { margin-top: 4px; color: #7d84a3; font: 500 11px var(--campaign-mono); letter-spacing: .04em; text-transform: uppercase; }
+
+.promo-body { padding: 34px 32px 28px; }
+.promo-kicker { color: var(--campaign-accent); font: 500 11.5px var(--campaign-mono); letter-spacing: .06em; text-transform: uppercase; }
+.promo-body h2 { margin-top: 10px; padding-right: 28px; font: 600 clamp(24px, 2.6vw, 30px)/1.15 'Space Grotesk', sans-serif; letter-spacing: -.03em; }
+#promo-text { margin-top: 12px; color: var(--campaign-muted); font-size: 15px; line-height: 1.55; }
+.promo-points { display: grid; gap: 8px; margin-top: 16px; list-style: none; }
+.promo-points li { position: relative; padding-left: 28px; font-size: 14.5px; font-weight: 500; }
+.promo-points li::before { content: '✓'; position: absolute; top: 1px; left: 0; display: grid; place-items: center; width: 19px; height: 19px; border-radius: 50%; background: #12b88626; color: #0c8a63; font-size: 11px; font-weight: 700; }
+.promo-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 22px; }
+.promo-later { padding: 6px 2px; border: 0; background: none; color: var(--campaign-muted); font: 500 14px 'Inter', sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.promo-later:hover { color: var(--campaign-ink); }
+.promo-mini { display: none; }
+
 @media (max-width: 1080px) {
   .proof-layout { grid-template-columns: 1fr 1fr; }
   .stat-panel { grid-column: 1 / -1; grid-template-columns: repeat(4, 1fr); }
@@ -627,6 +726,9 @@
   .plan-finder fieldset, .assurances { grid-template-columns: minmax(0, 1fr); }
   .meter--month ol { grid-template-columns: 1fr 1.5fr 1fr; }
   .meter--month li { padding: 28px 8px 8px; font-size: 11.5px; }
+  .hc-head, .hc-grid { grid-template-columns: minmax(0, 1fr); }
+  .hc-side { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hc-person { grid-column: 1 / -1; }
 }
 
 @media (max-width: 650px) {
@@ -665,6 +767,27 @@
   }
   .sticky-cta strong { display: block; color: var(--text); font-size: 13.5px; }
   .sticky-cta.is-visible { transform: none; }
+  .hc-side { grid-template-columns: minmax(0, 1fr); }
+  .hc-form-head { margin-bottom: 16px; }
+  .hc-alt { flex-direction: column; align-items: flex-start; }
+  .hc-copy { max-width: 100%; }
+  .hc-copy span { overflow: hidden; text-overflow: ellipsis; }
+  .promise-toast { display: none; }
+  /* phones: a small non-modal banner (dialog.show()) instead of a full-screen dialog, per Google's
+     intrusive-interstitial guidance. Only the headline, one short line and the button stay. */
+  .promo { position: fixed; z-index: 60; inset: auto 12px 12px; width: auto; max-height: none; margin: 0; }
+  .promo[open] { animation-name: campaign-promo-up; }
+  @keyframes campaign-promo-up { from { opacity: 0; transform: translateY(24px); } }
+  .promo-card { grid-template-columns: minmax(0, 1fr); border: 1px solid var(--campaign-border); border-radius: 18px; box-shadow: 0 18px 40px -16px #0b0d1880; }
+  .promo-visual, .promo-kicker, #promo-text, .promo-points, .promo-later { display: none; }
+  .promo-body { padding: 14px 14px 14px 16px; }
+  .promo-body h2 { margin-top: 0; padding-right: 34px; font-size: 17px; line-height: 1.25; }
+  .promo-mini { display: block; margin-top: 4px; color: var(--campaign-muted); font-size: 13.5px; line-height: 1.45; }
+  .promo-actions { margin-top: 12px; }
+  .promo-actions .campaign-button { flex: 1 1 100%; justify-content: center; }
+  .promo-close-form { top: 10px; right: 10px; }
+  .promo-close { width: 30px; height: 30px; font-size: 18px; }
+  .promo-banner-open .sticky-cta { transform: translateY(140%); }
 }
 
 @media (max-width: 380px) {
@@ -682,4 +805,8 @@
   .js .bento-visual--care span { transform: none; }
   .js .meter--month li::before, .js .meter--week li i::after { transform: none; }
   .js .care-ring circle:last-child { stroke-dashoffset: 0; }
+  .h-available i { animation: none; }
+  .promo[open], .promo[open]::backdrop, .promo[open] .promo-bar i { animation: none; }
+  .promise-toast { transform: none; transition: opacity .2s; }
+  .promise-toast::before { animation: none; }
 }

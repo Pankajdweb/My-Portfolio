@@ -7,6 +7,15 @@
     <meta name="theme-color" content="#F7F8FC" />
     <meta name="description" content="Hire a Top Rated Plus Webflow developer. Figma to Webflow builds, redesigns, and SEO-safe migrations — human-led, AI-accelerated, with a fixed quote within 4–8 working hours." />
     <title>AI-Assisted Webflow Development · Pankaj Kumar</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="AI-Assisted Webflow Development · Pankaj Kumar" />
+    <meta property="og:description" content="Figma to Webflow builds, redesigns, and SEO-safe migrations. Fixed quote within 4–8 working hours, and you pay nothing until you love a design." />
+    <meta property="og:image" content="https://pankajbuilds.com/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="css/global.css" />
@@ -86,7 +95,7 @@
             <div class="hero-proof" data-anim>
               <div class="avatar-stack" aria-hidden="true">
                 <img src="images/Professional%20Green-Toned%20Studio%20Headshot.webp" width="40" height="40" alt="" />
-                <span>DK</span><span>NJ</span><span>+50</span>
+                <span>DK</span><span>NJ</span>
               </div>
               <div>
                 <div class="hero-stars"><span class="stars" aria-hidden="true">★★★★★</span> <strong>5.0</strong> on Upwork</div>
@@ -429,12 +438,12 @@
 
               <article class="sc-panel" role="tabpanel" id="sc-panel-3" aria-labelledby="sc-tab-3" style="--tone:#f4ece1;--tone-2:#e8d8c2" data-showcase-panel>
                 <div class="sc-frame" data-sc-frame>
-                  <div class="sc-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="sc-url">rafflesweb.webflow.io/menu</span><span class="sc-live">Live</span></div>
+                  <div class="sc-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="sc-url">rafflesweb.webflow.io/menu</span><span class="sc-live">Preview</span></div>
                   <div class="sc-shot"><img src="images/raffles.webp" width="1280" height="720" alt="Raffles hospitality website with CMS menu" loading="lazy" decoding="async" /></div>
                 </div>
                 <div class="sc-caption">
                   <div><h3>Raffles</h3><p>Hospitality website with a CMS-driven menu.</p></div>
-                  <a class="sc-visit" href="https://rafflesweb.webflow.io/menu" target="_blank" rel="noopener">Visit live site ↗<span class="sr-only"> Raffles (opens in a new tab)</span></a>
+                  <a class="sc-visit" href="https://rafflesweb.webflow.io/menu" target="_blank" rel="noopener">Open preview ↗<span class="sr-only"> Raffles (opens in a new tab)</span></a>
                 </div>
               </article>
 
@@ -657,64 +666,97 @@
         </div>
       </section>
 
-      <!-- INQUIRY -->
-      <section class="campaign-band campaign-cta" id="inquiry" aria-labelledby="inquiry-title">
+      <!-- INQUIRY: same layout as the homepage (.hc-* in css/webflow.css): heading row, then the form card beside a side
+           column with the person, what happens next, and the pay-later card. Copy-email fallback is in webflow.js. -->
+      <section class="campaign-band campaign-cta hc-section" id="inquiry" aria-labelledby="inquiry-title">
         <div class="cta-bg" aria-hidden="true"><span></span><span></span></div>
-        <div class="campaign-wrap inquiry-layout">
-          <div class="campaign-heading" data-anim>
-            <p class="campaign-label">Work with Pankaj</p>
-            <h2 id="inquiry-title">Tell me what you’re building.</h2>
-            <p>Share your Figma file, your current site, or a rough idea. I’ll review it and reply with a fixed quote, or a few questions if I need more detail.</p>
-            <ol class="next-steps">
-              <li><span>1</span>Send the form. It takes about a minute.</li>
-              <li><span>2</span>Get a fixed quote within 4–8 working hours.</li>
-              <li><span>3</span>Pick the design you love, and we start the build.</li>
-            </ol>
-            <!-- Pay-later promise: two option thumbnails (B gets picked on reveal) and the payment split. -->
-            <div class="pay-later" id="pay-later" data-anim>
-              <p class="pay-later-title"><span aria-hidden="true">✦</span> Pay nothing until you love a design</p>
-              <div class="pay-options" aria-hidden="true">
-                <div class="pay-option"><i></i><i></i><i></i><em>Option A</em></div>
-                <div class="pay-option pay-option--pick"><i></i><i></i><i></i><em>Option B</em><b>✓</b></div>
-              </div>
-              <ol class="pay-steps">
-                <li class="is-free"><strong>Free</strong><span>Two design options and your first round of changes</span></li>
-                <li><strong>50%</strong><span>When you pick the one you love</span></li>
-                <li><strong>50%</strong><span>When you approve the finished site on staging</span></li>
-              </ol>
-              <p class="pay-note">Bringing a Figma file, or keeping your current design? You get a free sample page in Webflow instead.</p>
+        <div class="campaign-wrap">
+          <div class="hc-head" data-anim>
+            <div>
+              <p class="campaign-label">Work with Pankaj</p>
+              <h2 id="inquiry-title">Tell me what you’re building.</h2>
             </div>
-            <div class="campaign-person">
-              <img src="images/Professional%20Green-Toned%20Studio%20Headshot.webp" width="56" height="56" alt="" loading="lazy" />
-              <div><strong>Pankaj Kumar</strong><a href="mailto:hello@pankajbuilds.com">hello@pankajbuilds.com</a></div>
+            <div class="hc-head-side">
+              <p class="h-available"><i aria-hidden="true"></i> Available for new Webflow projects</p>
+              <p>Share your Figma file, your current site, or a rough idea. You’ll get a fixed quote within 4–8 working hours, or a few questions if I need more detail.</p>
             </div>
           </div>
-          <div class="form-card" data-anim>
-            <!-- Set data-endpoint to the production lead endpoint before running ads. -->
-            <form class="campaign-form" data-campaign-form data-endpoint="" hidden>
-              <fieldset class="type-pills">
-                <legend>What do you need?</legend>
-                <label><input type="radio" name="project_type" value="Figma to Webflow" required /><span>Figma to Webflow</span></label>
-                <label><input type="radio" name="project_type" value="New pages" /><span>New pages</span></label>
-                <label><input type="radio" name="project_type" value="Custom Webflow development" /><span>Custom build</span></label>
-                <label><input type="radio" name="project_type" value="Webflow redesign" /><span>Redesign</span></label>
-                <label><input type="radio" name="project_type" value="Migration to Webflow" /><span>Migration</span></label>
-                <label><input type="radio" name="project_type" value="One-month Webflow development" /><span>One-month development</span></label>
-                <label><input type="radio" name="project_type" value="Webflow Development Week" /><span>Development Week</span></label>
-                <label><input type="radio" name="project_type" value="Webflow Care" /><span>Webflow Care</span></label>
-                <label><input type="radio" name="project_type" value="SEO or performance" /><span>SEO or performance</span></label>
-              </fieldset>
-              <div class="form-pair">
-                <label>Name<input name="name" autocomplete="name" maxlength="100" required /></label>
-                <label>Work email<input name="email" type="email" autocomplete="email" maxlength="254" required /></label>
+
+          <div class="hc-grid">
+            <div class="form-card hc-form" data-anim>
+              <div class="hc-form-head">
+                <h3>Your project brief</h3>
+                <p>About 1 minute · only 3 questions are required</p>
               </div>
-              <label>Site or Figma link <small>(optional)</small><input name="project_url" type="url" maxlength="500" placeholder="https://" /></label>
-              <label>What do you need? <small>(optional)</small><textarea name="details" rows="3" maxlength="1500" placeholder="Pages, timeline, anything I should know"></textarea></label>
-              <button class="campaign-button campaign-button--glow campaign-button--block" type="submit" data-inquiry-submit>Open email draft →</button>
-              <p class="campaign-note" data-inquiry-note>This opens a prefilled draft in your email app.</p>
-              <p class="form-status" role="status" data-inquiry-status></p>
-            </form>
-            <noscript><p><a class="campaign-text-link" href="mailto:hello@pankajbuilds.com?subject=Webflow%20project%20inquiry">Email your project brief ↗</a></p></noscript>
+              <!-- Set data-endpoint to the production lead endpoint before running ads. -->
+              <form class="campaign-form" data-campaign-form data-endpoint="" hidden>
+                <fieldset class="type-pills">
+                  <legend>What do you need?</legend>
+                  <label><input type="radio" name="project_type" value="Figma to Webflow" required /><span>Figma to Webflow</span></label>
+                  <label><input type="radio" name="project_type" value="New pages" /><span>New pages</span></label>
+                  <label><input type="radio" name="project_type" value="Custom Webflow development" /><span>Custom build</span></label>
+                  <label><input type="radio" name="project_type" value="Webflow redesign" /><span>Redesign</span></label>
+                  <label><input type="radio" name="project_type" value="Migration to Webflow" /><span>Migration</span></label>
+                  <label><input type="radio" name="project_type" value="One-month Webflow development" /><span>One-month development</span></label>
+                  <label><input type="radio" name="project_type" value="Webflow Development Week" /><span>Development Week</span></label>
+                  <label><input type="radio" name="project_type" value="Webflow Care" /><span>Webflow Care</span></label>
+                  <label><input type="radio" name="project_type" value="SEO or performance" /><span>SEO or performance</span></label>
+                </fieldset>
+                <div class="form-pair">
+                  <label>Your name<input name="name" autocomplete="name" maxlength="100" required /></label>
+                  <label>Email<input name="email" type="email" autocomplete="email" maxlength="254" required /></label>
+                </div>
+                <label>Site or Figma link <small>(optional)</small><input name="project_url" type="url" maxlength="500" placeholder="https://" /></label>
+                <label>Tell me about your project <small>(optional)</small><textarea name="details" rows="3" maxlength="1500" placeholder="Pages, deadline, anything I should know"></textarea></label>
+                <button class="campaign-button campaign-button--glow campaign-button--block" type="submit" data-inquiry-submit>Send my brief by email →</button>
+                <p class="campaign-note" data-inquiry-note>This opens a ready-to-send email in your email app.</p>
+                <p class="form-status" role="status" data-inquiry-status></p>
+              </form>
+              <noscript><p><a class="campaign-text-link" href="mailto:hello@pankajbuilds.com?subject=Webflow%20project%20inquiry">Email your project brief ↗</a></p></noscript>
+              <div class="hc-alt">
+                <p>No email app, or rather write it yourself?</p>
+                <div class="hc-alt-links">
+                  <button type="button" class="hc-copy" data-copy-email="hello@pankajbuilds.com" aria-label="Copy email address hello@pankajbuilds.com"><span>hello@pankajbuilds.com</span><b aria-hidden="true">Copy</b></button>
+                  <span class="sr-only" role="status" data-copy-status></span>
+                  <a class="hc-chat" href="https://wa.me/918427850283?text=Hi%20Pankaj%2C%20I%20found%20your%20Webflow%20page%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">WhatsApp ↗</a>
+                </div>
+              </div>
+            </div>
+
+            <aside class="hc-side" aria-label="What to expect">
+              <div class="hc-person" data-anim>
+                <img src="images/Professional%20Green-Toned%20Studio%20Headshot.webp" width="480" height="560" alt="" loading="lazy" decoding="async" />
+                <div>
+                  <p class="hc-person-name">Pankaj Kumar</p>
+                  <p>You’ll work with me directly, from the first message to launch.</p>
+                  <p class="hc-proof"><span class="stars" aria-hidden="true">★★★★★</span> <strong>5.0</strong> on Upwork · Top Rated Plus · 100% Job Success</p>
+                </div>
+              </div>
+
+              <div class="hc-next" data-anim>
+                <p class="hc-label">What happens next</p>
+                <ol>
+                  <li><span class="hc-when">Today</span><strong>Send your brief</strong><span>It takes about a minute.</span></li>
+                  <li><span class="hc-when">Within 4–8 working hours</span><strong>Get a fixed quote</strong><span>Or a few questions if I need more detail.</span></li>
+                  <li><span class="hc-when">Within 24 working hours</span><strong>Review two free homepage designs</strong><span>For redesigns, once you say go. Figma builds and migrations start with a free sample page.</span></li>
+                </ol>
+              </div>
+
+              <!-- Pay-later promise: two option thumbnails (B gets picked on reveal) and the payment split. -->
+              <div class="pay-later" id="pay-later" data-anim>
+                <p class="pay-later-title"><span aria-hidden="true">✦</span> Pay nothing until you love a design</p>
+                <div class="pay-options" aria-hidden="true">
+                  <div class="pay-option"><i></i><i></i><i></i><em>Option A</em></div>
+                  <div class="pay-option pay-option--pick"><i></i><i></i><i></i><em>Option B</em><b>✓</b></div>
+                </div>
+                <ol class="pay-steps">
+                  <li class="is-free"><strong>Free</strong><span>Two design options and your first round of changes</span></li>
+                  <li><strong>50%</strong><span>When you pick the one you love</span></li>
+                  <li><strong>50%</strong><span>When you approve the finished site on staging</span></li>
+                </ol>
+                <p class="pay-note">Bringing a Figma file, or keeping your current design? You get a free sample page in Webflow instead.</p>
+              </div>
+            </aside>
           </div>
         </div>
       </section>
@@ -727,5 +769,49 @@
       <span><strong>Quote in 4–8 working hours</strong> · no payment to start</span>
       <a class="campaign-button campaign-button--small" href="#inquiry">Get a quote →</a>
     </div>
+
+    <!-- PROMISE TOAST: repeats the announcement bar in a small card that slides in from the right once the
+         visitor scrolls past the hero (webflow.js, [data-promise-toast]). Hidden near the pay-later card and the
+         form, while the promo popup is open, and for the rest of the visit once closed. Not shown below 650px,
+         where the sticky CTA already says "no payment to start". -->
+    <aside class="promise-toast" aria-label="Payment promise reminder" data-promise-toast hidden>
+      <span class="promise-toast-icon" aria-hidden="true">✦</span>
+      <div class="promise-toast-body">
+        <p class="promise-toast-badge">Risk-free</p>
+        <p class="promise-toast-title">Pay nothing until you love a design.</p>
+        <p class="promise-toast-text">Two free options on a private link, first round of changes included.</p>
+        <a href="#pay-later" data-promise-toast-link>See how <span aria-hidden="true">→</span></a>
+      </div>
+      <button type="button" class="promise-toast-close" aria-label="Close reminder" data-promise-toast-close>×</button>
+    </aside>
+
+    <!-- PROMO POPUP: opens once, 8 seconds after landing (webflow.js, [data-promo]). Native <dialog>: Esc, the close
+         button, "Maybe later", or a click outside closes it. Not shown again for 7 days after it opens, and skipped
+         while the visitor is in the inquiry section or typing in the form. Centered card on desktop, bottom sheet on phones. -->
+    <dialog class="promo" aria-labelledby="promo-title" aria-describedby="promo-text" data-promo>
+      <div class="promo-card">
+        <form method="dialog" class="promo-close-form"><button class="promo-close" aria-label="Close" data-promo-close>×</button></form>
+        <div class="promo-visual" aria-hidden="true">
+          <div class="promo-bar promo-bar--them"><span>Typical agency</span><i></i></div>
+          <div class="promo-bar promo-bar--me"><span>Working with me</span><i></i></div>
+          <p>Cost and time to launch</p>
+        </div>
+        <div class="promo-body">
+          <p class="promo-kicker">A better way to build</p>
+          <h2 id="promo-title">Still paying too much for design and development?</h2>
+            <p class="promo-mini">Fixed quote in 4–8 working hours. Pay nothing until you love a design.</p>
+          <p id="promo-text">Spend less and launch sooner, without lowering the bar. I use AI to design and build faster, then check and test every page myself, so you get better work in less time.</p>
+          <ul class="promo-points">
+            <li>A fixed quote within 4–8 working hours</li>
+            <li>Pay nothing until you love a design</li>
+            <li>Work directly with me, with no agency overhead</li>
+          </ul>
+          <div class="promo-actions">
+            <a class="campaign-button campaign-button--glow" href="#inquiry" data-promo-cta>Get my fixed quote <span class="btn-arrow" aria-hidden="true">→</span></a>
+            <button type="button" class="promo-later" data-promo-close>Maybe later</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
   </body>
 </html>
