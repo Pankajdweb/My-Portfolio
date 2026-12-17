@@ -305,6 +305,10 @@
 .hr-score > * { position: relative; }
 .hr-score-label { color: #a9b4ff; font: 500 11.5px var(--campaign-mono); letter-spacing: .06em; text-transform: uppercase; }
 .hr-score-big { display: flex; align-items: baseline; gap: 8px; margin-top: 10px; color: #fff; font: 700 clamp(64px, 7vw, 88px)/1 'Space Grotesk', sans-serif; letter-spacing: -.05em; }
+.hr-score-big--text { font-size: clamp(32px, 3.6vw, 44px); line-height: 1.05; letter-spacing: -.03em; }
+.hr-more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: clamp(16px, 2.4vw, 28px); }
+@media (max-width: 991px) { .hr-more { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 767px) { .hr-more { grid-template-columns: 1fr; } }
 .hr-score-big small { color: #7d84a3; font-size: 20px; font-weight: 500; letter-spacing: 0; }
 .hr-stars { color: #f5a623; font-size: 20px; letter-spacing: 3px; }
 .hr-stars--sm { font-size: 13px; letter-spacing: 1.5px; }

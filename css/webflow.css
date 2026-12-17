@@ -371,6 +371,8 @@
 .review-card figcaption { display: flex; align-items: center; gap: 12px; margin-top: auto; font-size: 13px; color: var(--campaign-muted); }
 .review-card figcaption strong { display: block; color: var(--text); font-size: 14px; }
 .review-avatar { display: grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; background: var(--campaign-grad); color: #fff; font-weight: 600; font-size: 13px; }
+.reviews-verify { margin-top: 24px; text-align: center; color: var(--campaign-muted); font-size: 15px; }
+.reviews-verify a { color: var(--text); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .stat-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; overflow: hidden; border-radius: 18px; background: #ffffff1a; color: #fff; background-color: var(--campaign-ink); }
 .stat-panel div { padding: 22px; background: var(--campaign-ink); }
 .stat-panel dt { color: #8b92b3; font-size: 12px; }
